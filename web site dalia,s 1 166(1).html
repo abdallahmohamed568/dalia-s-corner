@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DALIA'S CORNER | دالياز كورنر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== 1. التنسيق والألوان ==================== */
+        :root {
+            --primary: #c5a059;       
+            --primary-dark: #a68543;
+            --bg-pink: #fff0f5;       
+            --bg-white: #ffffff;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --shadow: 0 4px 15px rgba(197, 160, 89, 0.15);
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-pink); color: var(--text-dark); padding-bottom: 80px; scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* الهيدر */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+            padding: 10px 0;
+        }
+        .header-content {
+            max-width: 1200px; margin: 0 auto; padding: 0 15px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { 
+            font-size: 1.2rem; font-weight: 800; color: var(--primary); 
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo i.fa-butterfly { 
+            font-size: 2.2rem; 
+            color: var(--primary);
+            text-shadow: 0 0 5px rgba(197, 160, 89, 0.5); 
+        }
+
+        .menu-icon { 
+            font-size: 1.4rem; cursor: pointer; color: var(--text-dark); 
+            display: block; 
+        }
+        @media(min-width: 768px) {
+            .menu-icon { display: none; } 
+        }
+
+        .header-icons { display: flex; gap: 15px; }
+        .cart-icon, .menu-icon { 
+            position: relative; cursor: pointer; color: var(--text-dark); 
+            font-size: 1.4rem; transition: 0.3s;
+        }
+        .cart-icon:hover, .menu-icon:hover { color: var(--primary); }
+        .cart-count {
+            position: absolute; top: -8px; right: -8px;
+            background: var(--primary); color: white;
+            font-size: 0.7rem; font-weight: bold;
+            width: 18px; height: 18px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* نافذة التنقل (Desktop) */
+        .main-nav { display: none; }
+        @media(min-width: 768px) {
+            .main-nav { display: flex; gap: 20px; font-weight: 700; font-size: 1.1rem; }
+            .main-nav a { padding: 5px 10px; transition: color 0.2s; cursor: pointer; }
+            .main-nav a:hover { color: var(--primary); }
+        }
+        
+
+        /* شبكة الأقسام (4 بجانب بعض) */
+        .categories-grid-wrapper {
+            margin-bottom: 30px;
+            padding: 10px 0;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px;
+            width: 100%;
+        }
+
+        .cat-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 5px; 
+            background: #ffffff; 
+            border: 1px solid #ddd;
+            border-radius: 8px; 
+            cursor: pointer;
+            font-weight: 700; 
+            font-size: 0.85rem; 
+            color: var(--text-gray);
+            transition: 0.3s;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        
+        @media(min-width: 768px) {
+            .categories-grid { gap: 15px; }
+            .cat-btn { font-size: 1rem; padding: 15px; }
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--primary); 
+            color: white; 
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* تنسيق الأقسام الرئيسية */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .main-section { 
+            padding-top: 20px; 
+            padding-bottom: 40px; 
+            border-bottom: 1px solid #eee; 
+        }
+        .section-title {
+            text-align: center; color: var(--primary); margin: 30px 0 20px;
+            font-size: 1.5rem; font-weight: 800; position: relative;
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+        @media(min-width: 768px) {
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        }
+
+        .product-card {
+            background: white; border-radius: var(--radius);
+            overflow: hidden; box-shadow: var(--shadow);
+            transition: transform 0.2s; border: 1px solid transparent;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .p-img { width: 100%; height: 200px; object-fit: cover; background: #f9f9f9; }
+        .p-details { padding: 12px; }
+        .p-cat { font-size: 0.75rem; color: #999; }
+        .p-title { font-size: 1rem; font-weight: 700; margin: 5px 0; color: var(--text-dark); }
+        .p-size { font-size: 0.85rem; color: var(--primary); background: #fff8e1; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 5px; }
+        .p-price { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+        
+        .add-btn {
+            width: 100%; padding: 10px; margin-top: 10px;
+            background: var(--text-dark); color: white;
+            border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
+            transition: 0.2s;
+        }
+        .add-btn:hover { background: var(--primary); }
+
+        /* تنسيق قسم من نحن */
+        .about-section { text-align: center; }
+        .about-section .card {
+            background: var(--bg-white); padding: 30px;
+            border-radius: var(--radius); box-shadow: var(--shadow);
+            margin-bottom: 20px; line-height: 1.8; text-align: right;
+            border-right: 5px solid var(--primary);
+        }
+        .about-features {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 30px;
+        }
+        .feature-item {
+            background: var(--primary); color: white; padding: 15px;
+            border-radius: var(--radius); font-weight: 700; font-size: 0.9rem;
+            flex: 1 1 45%; min-width: 140px;
+        }
+
+        /* قسم الآراء */
+        .reviews-scroll { display: flex; overflow-x: auto; gap: 15px; padding: 10px 0 30px; }
+        .review-card { min-width: 250px; background: white; padding: 10px; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .review-img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; }
+
+        /* سلة التسوق (Modal) */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: flex-end;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white; width: 100%; max-width: 500px;
+            border-radius: 20px 20px 0 0; padding: 25px;
+            max-height: 90vh; overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp { from {transform: translateY(100%);} to {transform: translateY(0);} }
+
+        /* تنسيق القائمة الجانبية (Sidebar) */
+        .sidebar {
+            display: none; position: fixed; top: 0; right: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 2000;
+        }
+        .sidebar.active { display: block; }
+        .sidebar-content {
+            position: absolute; right: 0; top: 0;
+            width: 80%; max-width: 300px; height: 100%;
+            background: var(--bg-white); padding: 20px;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+            animation: slideRight 0.3s ease-out; overflow-y: auto;
+        }
+        @keyframes slideRight { from {transform: translateX(100%);} to {transform: translateX(0);} }
+        .sidebar-close { font-size: 2rem; cursor: pointer; color: var(--text-gray); margin-bottom: 20px; }
+        .sidebar-menu button {
+            display: block; width: 100%; text-align: right; background: none; border: none;
+            padding: 10px 0; border-bottom: 1px solid #eee;
+            font-size: 1.1rem; font-weight: 600; color: var(--text-dark);
+            transition: 0.2s; cursor: pointer;
+        }
+        .sidebar-menu button:hover { color: var(--primary); background: #f9f9f9; padding-right: 15px; }
+
+        /* قسم التواصل الاجتماعي */
+        .social-section { text-align: center; margin-top: 20px; padding: 20px 0; }
+        .social-links a { font-size: 2.2rem; margin: 0 10px; color: var(--text-dark); transition: color 0.3s; }
+        .social-links a:hover { color: var(--primary); }
+        .whatsapp:hover { color: #25D366 !important; }
+        .facebook:hover { color: #4267B2 !important; }
+        .tiktok:hover { color: #000000 !important; }
+
+        .checkout-form input, .checkout-form textarea {
+            width: 100%; padding: 12px; margin-bottom: 12px;
+            border: 1px solid #ddd; border-radius: 8px; font-size: 0.95rem;
+        }
+        .checkout-form label { font-weight: bold; display: block; margin-bottom: 5px; font-size: 0.9rem; }
+        .loader { text-align: center; padding: 50px; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="menu-icon" onclick="openSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="logo">
+                <i class="fas fa-butterfly"></i> DALIA'S CORNER
+            </div>
+
+            <nav class="main-nav">
+                <a onclick="scrollToSection('productsSection')">أعمالنا</a>
+                <a onclick="scrollToSection('aboutSection')">من نحن</a>
+                <a onclick="scrollToSection('reviewsSection')">آراء العملاء</a>
+            </nav>
+            
+            <div class="header-icons">
+                <div class="cart-icon" onclick="openCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <div class="cart-count" id="cartCount">0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar" id="sidebarMenu" onclick="closeSidebarIfOutside(event)">
+        <div class="sidebar-content">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="color:var(--primary);">قائمة الموقع</h3>
+                <span class="sidebar-close" onclick="closeSidebar()">&times;</span>
+            </div>
+            <div class="sidebar-menu">
+                <button onclick="scrollToSection('productsSection'); closeSidebar()">أعمالنا</button>
+                <button onclick="scrollToSection('aboutSection'); closeSidebar()">من نحن</button>
+                <button onclick="scrollToSection('reviewsSection'); closeSidebar()">آراء العملاء</button>
+            </div>
+            </div>
+    </div>
+    
+    <main class="container">
+        
+        <section id="productsSection" class="main-section">
+            <h2 class="section-title">✨ أحدث أعمالنا ✨</h2>
+
+            <div class="categories-grid-wrapper">
+                <div class="categories-grid" id="catFilterGrid">
+                    </div>
+            </div>
+
+            <div id="loader" class="loader"><i class="fas fa-spinner fa-spin fa-2x"></i><br>جاري تحميل المنتجات...</div>
+            <div id="productsGrid" class="products-grid"></div>
+        </section>
+
+        <section id="aboutSection" class="main-section about-section">
+            <h2 class="section-title">👑 قصتنا في DALIA'S CORNER 👑</h2>
+            <div class="card">
+                <p style="font-weight: 700; color: var(--text-dark);">
+                    نحن في <span style="color:var(--primary);">DALIA'S CORNER</span> لا نقدم مجرد منتجات، بل نصنع ذكريات. نفخر بخبرتنا التي تمتد لأكثر من <span style="color:var(--primary-dark);">ثلاث سنوات</span> في سوق العمل.
+                </p>
+                <p>مهمتنا هي الجمع بين <span style="font-weight: bold;">أفضل جودة</span> ممكنة وأجمل تصميم، لنضمن وصول هدية تليق بأغلى الناس على قلبك.</p>
+                <p><i class="fas fa-heart" style="color:var(--primary);"></i> نضمن لك أفضل خدمة توصيل وخدمة ما بعد البيع.</p>
+            </div>
+            <div class="about-features">
+                <div class="feature-item"><i class="fas fa-hand-holding-usd"></i> أسعار تنافسية</div>
+                <div class="feature-item"><i class="fas fa-award"></i> جودة مضمونة</div>
+                <div class="feature-item"><i class="fas fa-truck-moving"></i> توصيل سريع</div>
+                <div class="feature-item"><i class="fas fa-headset"></i> خدمة ما بعد البيع</div>
+            </div>
+        </section>
+
+        <section id="reviewsSection" class="main-section">
+            <h2 class="section-title">⭐ آراء عملاء داليا ⭐</h2>
+            <div id="reviewsContainer" class="reviews-scroll">
+                <p style="text-align:center; width:100%; color:#999;">جاري تحميل الريفيوهات...</p>
+            </div>
+        </section>
+
+        <div class="social-section">
+            <h2 class="section-title" style="margin-top: 0;">⭐ تابعنا على مواقع التواصل ⭐</h2>
+            <div class="social-links">
+                <a href="https://whatsapp.com/channel/0029Vb9vfyc60eBWtZdokk1o" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/share/1C9hCt9fJD/" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@dalias.corner?_r=1&_t=ZS-91tneiiB7y8" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+
+    </main>
+    
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h3>سلة المشتريات 🛒</h3>
+                <span onclick="closeCart()" style="cursor:pointer; font-size:1.5rem;">&times;</span>
+            </div>
+            <div id="cartItems"></div>
+            <div style="border-top:1px solid #eee; margin-top:15px; padding-top:15px;">
+                <h3 style="text-align:left; color:var(--primary);">الإجمالي: <span id="totalPrice">0</span> ج.م</h3>
+            </div>
+            <form id="checkoutForm" class="checkout-form" style="margin-top:20px; display:none;">
+                <h4 style="margin-bottom:15px; text-align:center; background:#eee; padding:5px; border-radius:5px;">بيانات الشحن</h4>
+                <label>الاسم ثلاثي *</label> <input type="text" name="fullName" required placeholder="الاسم بالكامل">
+                <label>رقم الهاتف *</label> <input type="tel" name="phone" required placeholder="01xxxxxxxxx">
+                <label>العنوان بالتفصيل *</label> <input type="text" name="address" required placeholder="العنوان بالتفصيل">
+                <label>ملاحظات</label> <textarea name="notes" placeholder="ملاحظات إضافية"></textarea>
+                <button type="submit" class="add-btn" style="background:var(--primary);">تأكيد الطلب الآن</button>
+            </form>
+            <button id="showFormBtn" class="add-btn" onclick="document.getElementById('checkoutForm').style.display='block'; this.style.display='none'">متابعة لإتمام الطلب</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== JavaScript Logic ====================
+        
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwV-LZhgATTkd79vm0gQJjhL5KJdDMkMFwmuOXrMsFhuy79POZzAj-jnTmCwMepVcbB/exec";
+
+        let allProducts = [];
+        let cart = [];
+        
+        // 🚨 قائمة الأقسام (تم دمج الصور والألبومات، وإضافة منتجات أخرى) 🚨
+        const categories = [
+            { name: "الكل", value: "all" },
+            { name: "برواز", value: "برواز" },
+            { name: "تابلوه", value: "تابلوه" },
+            { name: "جراب", value: "جراب" },
+            { name: "مراسيل", value: "مراسيل" },
+            { name: "صور وألبومات", value: "mixed_photos" }, // قسم مدمج
+            { name: "ورد ستان", value: "ورد ستان" },
+            { name: "تغليف", value: "تغليف" },
+            { name: "مناديل كتب الكتاب", value: "مناديل كتب الكتاب" },
+            { name: "بصامة", value: "بصامة" },
+            { name: "كولكشن تخرج", value: "تخرج" },
+            { name: "مجات", value: "مجات" },
+            { name: "منتجات أخرى", value: "منتجات أخرى" } // قسم جديد
+        ];
+
+        function getImageUrl(url) {
+            if (!url || url.trim() === '') return 'https://via.placeholder.com/300?text=DALIA';
+            if (url.includes('drive.google.com')) {
+                let id = url.match(/[-\w]{25,}/);
+                return id ? `https://drive.google.com/uc?export=view&id=${id[0]}` : url;
+            }
+            return url;
+        }
+
+        window.onload = function() {
+            fillCategoryGrid(); // ملء شبكة التصنيفات
+            
+            fetch(APPS_SCRIPT_URL)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('loader').style.display = 'none';
+                    allProducts = data.products;
+                    renderProducts(allProducts);
+                    renderReviews(data.reviews);
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('loader').innerHTML = "❌ حدث خطأ في الاتصال.";
+                });
+        };
+        
+        // دالة ملء شبكة الفلاتر (4 بجانب بعض)
+        function fillCategoryGrid() {
+             const gridContainer = document.getElementById('catFilterGrid');
+             let html = '';
+             
+             categories.forEach(cat => {
+                 const isActive = cat.value === 'all' ? ' active' : '';
+                 html += `<div class="cat-btn${isActive}" onclick="filterData('${cat.value}', this)">${cat.name}</div>`;
+             });
+             
+             gridContainer.innerHTML = html;
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            if(products.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:var(--text-gray);">لا توجد منتجات في هذا القسم حالياً</p>';
+                return;
+            }
+
+            products.forEach(p => {
+                const img = getImageUrl(p.image);
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${img}" class="p-img" loading="lazy">
+                        <div class="p-details">
+                            <div class="p-cat">${p.category}</div>
+                            <div class="p-title">${p.name}</div>
+                            ${p.size ? `<div class="p-size">مقاس: ${p.size}</div>` : ''}
+                            <div class="p-price">${p.price} ج.م</div>
+                            <button class="add-btn" onclick="addToCart('${p.name}', ${p.price}, '${p.size || ''}')">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderReviews(reviews) {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '';
+            if(reviews.length === 0) {
+                container.innerHTML = '<p style="text-align:center; width:100%; color:#999;">لا توجد آراء لعرضها حالياً.</p>';
+                return;
+            }
+            reviews.forEach(r => {
+                const img = getImageUrl(r.image);
+                container.innerHTML += `
+                    <div class="review-card">
+                        <img src="${img}" class="review-img" onclick="window.open(this.src)">
+                    </div>
+                `;
+            });
+        }
+
+        // 🚨 تعديل الفلترة لدمج الصور والألبومات 🚨
+        function filterData(cat, btn) {
+            // إزالة Active من الكل
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            // تفعيل الزر الحالي
+            btn.classList.add('active');
+
+            let filtered = [];
+            if(cat === 'all') {
+                filtered = allProducts;
+            } else if (cat === 'mixed_photos') {
+                // فلترة خاصة لدمج القسمين
+                filtered = allProducts.filter(p => p.category && (p.category.includes('صور') || p.category.includes('ألبومات')));
+            } else {
+                filtered = allProducts.filter(p => p.category && p.category.includes(cat));
+            }
+            renderProducts(filtered);
+        }
+
+        // دالة التنقل (Scroll)
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if(section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function openSidebar() { document.getElementById('sidebarMenu').classList.add('active'); }
+        function closeSidebar() { document.getElementById('sidebarMenu').classList.remove('active'); }
+        function closeSidebarIfOutside(e) { if (e.target === document.getElementById('sidebarMenu')) closeSidebar(); }
+
+        // Cart Functions
+        function addToCart(name, price, size) {
+            cart.push({name, price: Number(price), size}); 
+            updateCartUI();
+            alert('✅ تمت إضافة ' + name + ' للسلة.');
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const itemsDiv = document.getElementById('cartItems');
+            itemsDiv.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p style="text-align:center; color:#999;">السلة فارغة.</p>';
+                document.getElementById('checkoutForm').style.display='none';
+                document.getElementById('showFormBtn').style.display='block';
+            } else {
+                 document.getElementById('showFormBtn').style.display='block';
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                itemsDiv.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid #f0f0f0; padding:10px 0; align-items:center;">
+                        <div><b>${item.name}</b> <br> <small style="color:var(--primary);">${item.size}</small></div>
+                        <div style="text-align:left;">
+                            <div>${item.price} ج.م</div>
+                            <span style="color:red; cursor:pointer;" onclick="removeFromCart(${index})"><i class="fas fa-times-circle"></i></span>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('totalPrice').innerText = total;
+        }
+
+        function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+        function openCart() { document.getElementById('cartModal').classList.add('active'); updateCartUI(); }
+        function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(cart.length === 0) return alert("السلة فارغة!");
+
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "جاري الإرسال...";
+            btn.disabled = true;
+
+            let orderDetails = "";
+            let total = 0;
+            cart.forEach(item => {
+                orderDetails += `- ${item.name} (${item.size}) | ${item.price}ج\n`;
+                total += item.price;
+            });
+
+            const formData = new FormData(this);
+            formData.append('orderDetails', orderDetails);
+            formData.append('totalPrice', total);
+            formData.append('action', 'submitOrder');
+
+            fetch(APPS_SCRIPT_URL, { method: 'POST', body: formData })
+            .then(res => res.text())
+            .then(txt => {
+                alert('🎉 تم إرسال طلبك بنجاح وسيتم تاكيد الطلب علي رقم الهاتف!');
+                cart = []; updateCartUI(); closeCart(); this.reset();
+                document.getElementById('checkoutForm').style.display='none';
+                document.getElementById('showFormBtn').style.display='block';
+                btn.innerText = originalText; btn.disabled = false;
+            })
+            .catch(err => {
+                alert("❌ حدث خطأ.");
+                btn.innerText = originalText; btn.disabled = false;
+            });
+        });
+
+    </script>
+</body>
+</html>
